@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>ticksonic (web)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+  <!-- Removed <link rel="preload" as="audio"> entries to silence Chrome warnings. -->
+  <link rel="stylesheet" href="/assets/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ticksonic<span class="muted">.web</span></div>
+    <div id="status" class="pill">Disconnected</div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <label class="field">
+        <span>Ticker</span>
+        <input id="symbolInput" type="text" placeholder="e.g., tsla" autocomplete="off" spellcheck="false"/>
+      </label>
+
+      <label class="field">
+        <span>Dollar value</span>
+        <select id="levelSelect"></select>
+      </label>
+
+      <label class="check">
+        <input id="silentCheck" type="checkbox"/>
+        <span>Silent</span>
+      </label>
+
+      <button id="connectBtn" class="primary">Connect</button>
+      <button id="stopBtn" class="danger">Stop</button>
+      <button id="clearBtn">Clear</button>
+    </section>
+
+    <section class="quote">
+      <div>Bid: <span id="bidVal">—</span></div>
+      <div>Ask: <span id="askVal">—</span></div>
+      <div>Spread: <span id="spreadVal">—</span></div>
+    </section>
+
+    <section class="tape" id="tape" aria-live="polite"></section>
+  </main>
+
+  <!-- DOM audio elements kept as fallback; Web Audio path still preferred -->
+  <audio id="sndAboveAsk" src="/sounds/above_ask.wav" preload="auto"></audio>
+  <audio id="sndBelowBid" src="/sounds/below_bid.wav" preload="auto"></audio>
+  <audio id="sndBetween"  src="/sounds/between_bid_ask.wav" preload="auto"></audio>
+  <audio id="sndBuy"      src="/sounds/buy.wav" preload="auto"></audio>
+  <audio id="sndSell"     src="/sounds/sell.wav" preload="auto"></audio>
+  <audio id="sndU"        src="/sounds/letter_u.wav" preload="auto"></audio>
+  <audio id="sndD"        src="/sounds/letter_d.wav" preload="auto"></audio>
+
+  <script src="/assets/app.js" defer></script>
+  <script>
+    // Service worker: precache & serve sounds cache-first so they download once
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
